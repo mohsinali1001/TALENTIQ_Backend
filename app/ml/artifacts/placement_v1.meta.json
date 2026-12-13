@@ -1,0 +1,316 @@
+{
+  "model_key": "placement",
+  "version": "1.0.0",
+  "algorithm": "Logistic Regression",
+  "artifact_name": "placement_v1.joblib",
+  "sklearn_version": "1.8.0",
+  "trained_at": "2026-12-05",
+  "dataset_name": "Student Placement Dataset (student_placement.csv)",
+  "dataset_rows": 7182,
+  "feature_schema": {
+    "column_order": [
+      "CGPA",
+      "Internships",
+      "Projects",
+      "Workshops/Certifications",
+      "AptitudeTestScore",
+      "SoftSkillsRating",
+      "ExtracurricularActivities",
+      "PlacementTraining",
+      "SSC_Marks",
+      "HSC_Marks"
+    ],
+    "api_to_dataset": {
+      "cgpa": "CGPA",
+      "internships": "Internships",
+      "projects": "Projects",
+      "certifications": "Workshops/Certifications",
+      "aptitude_score": "AptitudeTestScore",
+      "soft_skills_rating": "SoftSkillsRating",
+      "extracurricular_activities": "ExtracurricularActivities",
+      "placement_training": "PlacementTraining",
+      "ssc_marks": "SSC_Marks",
+      "hsc_marks": "HSC_Marks"
+    },
+    "fields": [
+      {
+        "api_field": "cgpa",
+        "dataset_column": "CGPA",
+        "type": "float",
+        "hard_range": [
+          0.0,
+          10.0
+        ],
+        "trained_range": [
+          6.5,
+          9.1
+        ]
+      },
+      {
+        "api_field": "internships",
+        "dataset_column": "Internships",
+        "type": "int",
+        "hard_range": [
+          0,
+          10
+        ],
+        "trained_range": [
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "api_field": "projects",
+        "dataset_column": "Projects",
+        "type": "int",
+        "hard_range": [
+          0,
+          20
+        ],
+        "trained_range": [
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "api_field": "certifications",
+        "dataset_column": "Workshops/Certifications",
+        "type": "int",
+        "hard_range": [
+          0,
+          20
+        ],
+        "trained_range": [
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "api_field": "aptitude_score",
+        "dataset_column": "AptitudeTestScore",
+        "type": "int",
+        "hard_range": [
+          0,
+          100
+        ],
+        "trained_range": [
+          60.0,
+          90.0
+        ]
+      },
+      {
+        "api_field": "soft_skills_rating",
+        "dataset_column": "SoftSkillsRating",
+        "type": "float",
+        "hard_range": [
+          0.0,
+          5.0
+        ],
+        "trained_range": [
+          3.0,
+          4.8
+        ]
+      },
+      {
+        "api_field": "extracurricular_activities",
+        "dataset_column": "ExtracurricularActivities",
+        "type": "enum",
+        "allowed_values": [
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "api_field": "placement_training",
+        "dataset_column": "PlacementTraining",
+        "type": "enum",
+        "allowed_values": [
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "api_field": "ssc_marks",
+        "dataset_column": "SSC_Marks",
+        "type": "int",
+        "hard_range": [
+          0,
+          100
+        ],
+        "trained_range": [
+          55.0,
+          90.0
+        ]
+      },
+      {
+        "api_field": "hsc_marks",
+        "dataset_column": "HSC_Marks",
+        "type": "int",
+        "hard_range": [
+          0,
+          100
+        ],
+        "trained_range": [
+          57.0,
+          88.0
+        ]
+      }
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.7919,
+    "positive_label": "Placed",
+    "precision": 0.7582,
+    "recall": 0.7341,
+    "f1": 0.746,
+    "per_class": {
+      "Placed": {
+        "precision": 0.7582,
+        "recall": 0.7341,
+        "f1": 0.746
+      },
+      "NotPlaced": {
+        "precision": 0.8147,
+        "recall": 0.8331,
+        "f1": 0.8238
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "NotPlaced",
+        "Placed"
+      ],
+      "matrix": [
+        [
+          699,
+          140
+        ],
+        [
+          159,
+          439
+        ]
+      ]
+    },
+    "test_rows": 1437,
+    "duplicates_removed": 43
+  },
+  "comparison": [
+    {
+      "algorithm": "Logistic Regression",
+      "accuracy": 0.7919,
+      "precision_placed": 0.7582,
+      "recall_placed": 0.7341,
+      "f1_placed": 0.746,
+      "cv5_macro_f1_mean": 0.7954
+    },
+    {
+      "algorithm": "Decision Tree",
+      "accuracy": 0.7898,
+      "precision_placed": 0.7782,
+      "recall_placed": 0.6923,
+      "f1_placed": 0.7327,
+      "cv5_macro_f1_mean": 0.7704
+    },
+    {
+      "algorithm": "KNN",
+      "accuracy": 0.7801,
+      "precision_placed": 0.7423,
+      "recall_placed": 0.7224,
+      "f1_placed": 0.7322,
+      "cv5_macro_f1_mean": 0.7693
+    }
+  ],
+  "limitations": "Trained on 7,182 deduplicated synthetic/academic records with narrow feature ranges (e.g., CGPA 6.5-9.1, Aptitude 60-90). Out-of-range inputs trigger warnings. Predictions are statistical estimates, not placement guarantees.",
+  "golden_rows": [
+    {
+      "input": {
+        "cgpa": 7.5,
+        "internships": 2,
+        "projects": 3,
+        "certifications": 0,
+        "aptitude_score": 88,
+        "soft_skills_rating": 4.6,
+        "extracurricular_activities": "Yes",
+        "placement_training": "Yes",
+        "ssc_marks": 78,
+        "hsc_marks": 87
+      },
+      "expected_label": "Placed"
+    },
+    {
+      "input": {
+        "cgpa": 8.4,
+        "internships": 2,
+        "projects": 3,
+        "certifications": 2,
+        "aptitude_score": 85,
+        "soft_skills_rating": 4.7,
+        "extracurricular_activities": "Yes",
+        "placement_training": "Yes",
+        "ssc_marks": 87,
+        "hsc_marks": 85
+      },
+      "expected_label": "Placed"
+    },
+    {
+      "input": {
+        "cgpa": 7.9,
+        "internships": 1,
+        "projects": 2,
+        "certifications": 0,
+        "aptitude_score": 68,
+        "soft_skills_rating": 3.6,
+        "extracurricular_activities": "No",
+        "placement_training": "Yes",
+        "ssc_marks": 65,
+        "hsc_marks": 61
+      },
+      "expected_label": "NotPlaced"
+    },
+    {
+      "input": {
+        "cgpa": 8.6,
+        "internships": 2,
+        "projects": 3,
+        "certifications": 2,
+        "aptitude_score": 90,
+        "soft_skills_rating": 4.8,
+        "extracurricular_activities": "Yes",
+        "placement_training": "Yes",
+        "ssc_marks": 84,
+        "hsc_marks": 87
+      },
+      "expected_label": "Placed"
+    },
+    {
+      "input": {
+        "cgpa": 7.4,
+        "internships": 1,
+        "projects": 1,
+        "certifications": 1,
+        "aptitude_score": 65,
+        "soft_skills_rating": 3.7,
+        "extracurricular_activities": "No",
+        "placement_training": "No",
+        "ssc_marks": 57,
+        "hsc_marks": 57
+      },
+      "expected_label": "NotPlaced"
+    },
+    {
+      "input": {
+        "cgpa": 7.6,
+        "internships": 1,
+        "projects": 1,
+        "certifications": 1,
+        "aptitude_score": 74,
+        "soft_skills_rating": 4.4,
+        "extracurricular_activities": "Yes",
+        "placement_training": "No",
+        "ssc_marks": 55,
+        "hsc_marks": 83
+      },
+      "expected_label": "NotPlaced"
+    }
+  ]
+}

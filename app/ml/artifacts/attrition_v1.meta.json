@@ -1,0 +1,592 @@
+{
+  "model_key": "attrition",
+  "version": "1.0.0",
+  "algorithm": "Logistic Regression",
+  "artifact_name": "attrition_v1.joblib",
+  "sklearn_version": "1.8.0",
+  "trained_at": "2026-12-05",
+  "dataset_name": "IBM HR Analytics Employee Attrition (WA_Fn-UseC_-HR-Employee-Attrition.csv)",
+  "dataset_rows": 1470,
+  "feature_schema": {
+    "column_order": [
+      "Age",
+      "BusinessTravel",
+      "DailyRate",
+      "Department",
+      "DistanceFromHome",
+      "Education",
+      "EducationField",
+      "EnvironmentSatisfaction",
+      "HourlyRate",
+      "JobInvolvement",
+      "JobLevel",
+      "JobRole",
+      "JobSatisfaction",
+      "MonthlyIncome",
+      "MonthlyRate",
+      "NumCompaniesWorked",
+      "OverTime",
+      "PercentSalaryHike",
+      "PerformanceRating",
+      "RelationshipSatisfaction",
+      "StockOptionLevel",
+      "TotalWorkingYears",
+      "TrainingTimesLastYear",
+      "WorkLifeBalance",
+      "YearsAtCompany",
+      "YearsInCurrentRole",
+      "YearsSinceLastPromotion",
+      "YearsWithCurrManager"
+    ],
+    "api_to_dataset": {
+      "age": "Age",
+      "business_travel": "BusinessTravel",
+      "daily_rate": "DailyRate",
+      "department": "Department",
+      "distance_from_home": "DistanceFromHome",
+      "education": "Education",
+      "education_field": "EducationField",
+      "environment_satisfaction": "EnvironmentSatisfaction",
+      "hourly_rate": "HourlyRate",
+      "job_involvement": "JobInvolvement",
+      "job_level": "JobLevel",
+      "job_role": "JobRole",
+      "job_satisfaction": "JobSatisfaction",
+      "monthly_income": "MonthlyIncome",
+      "monthly_rate": "MonthlyRate",
+      "num_companies_worked": "NumCompaniesWorked",
+      "over_time": "OverTime",
+      "percent_salary_hike": "PercentSalaryHike",
+      "performance_rating": "PerformanceRating",
+      "relationship_satisfaction": "RelationshipSatisfaction",
+      "stock_option_level": "StockOptionLevel",
+      "total_working_years": "TotalWorkingYears",
+      "training_times_last_year": "TrainingTimesLastYear",
+      "work_life_balance": "WorkLifeBalance",
+      "years_at_company": "YearsAtCompany",
+      "years_in_current_role": "YearsInCurrentRole",
+      "years_since_last_promotion": "YearsSinceLastPromotion",
+      "years_with_curr_manager": "YearsWithCurrManager"
+    },
+    "fields": [
+      {
+        "api_field": "age",
+        "dataset_column": "Age",
+        "type": "int",
+        "trained_range": [
+          18,
+          60
+        ]
+      },
+      {
+        "api_field": "business_travel",
+        "dataset_column": "BusinessTravel",
+        "type": "enum",
+        "allowed_values": [
+          "Non-Travel",
+          "Travel_Frequently",
+          "Travel_Rarely"
+        ]
+      },
+      {
+        "api_field": "daily_rate",
+        "dataset_column": "DailyRate",
+        "type": "int",
+        "trained_range": [
+          102,
+          1499
+        ]
+      },
+      {
+        "api_field": "department",
+        "dataset_column": "Department",
+        "type": "enum",
+        "allowed_values": [
+          "Human Resources",
+          "Research & Development",
+          "Sales"
+        ]
+      },
+      {
+        "api_field": "distance_from_home",
+        "dataset_column": "DistanceFromHome",
+        "type": "int",
+        "trained_range": [
+          1,
+          29
+        ]
+      },
+      {
+        "api_field": "education",
+        "dataset_column": "Education",
+        "type": "int",
+        "trained_range": [
+          1,
+          5
+        ]
+      },
+      {
+        "api_field": "education_field",
+        "dataset_column": "EducationField",
+        "type": "enum",
+        "allowed_values": [
+          "Human Resources",
+          "Life Sciences",
+          "Marketing",
+          "Medical",
+          "Other",
+          "Technical Degree"
+        ]
+      },
+      {
+        "api_field": "environment_satisfaction",
+        "dataset_column": "EnvironmentSatisfaction",
+        "type": "int",
+        "trained_range": [
+          1,
+          4
+        ]
+      },
+      {
+        "api_field": "hourly_rate",
+        "dataset_column": "HourlyRate",
+        "type": "int",
+        "trained_range": [
+          30,
+          100
+        ]
+      },
+      {
+        "api_field": "job_involvement",
+        "dataset_column": "JobInvolvement",
+        "type": "int",
+        "trained_range": [
+          1,
+          4
+        ]
+      },
+      {
+        "api_field": "job_level",
+        "dataset_column": "JobLevel",
+        "type": "int",
+        "trained_range": [
+          1,
+          5
+        ]
+      },
+      {
+        "api_field": "job_role",
+        "dataset_column": "JobRole",
+        "type": "enum",
+        "allowed_values": [
+          "Healthcare Representative",
+          "Human Resources",
+          "Laboratory Technician",
+          "Manager",
+          "Manufacturing Director",
+          "Research Director",
+          "Research Scientist",
+          "Sales Executive",
+          "Sales Representative"
+        ]
+      },
+      {
+        "api_field": "job_satisfaction",
+        "dataset_column": "JobSatisfaction",
+        "type": "int",
+        "trained_range": [
+          1,
+          4
+        ]
+      },
+      {
+        "api_field": "monthly_income",
+        "dataset_column": "MonthlyIncome",
+        "type": "int",
+        "trained_range": [
+          1009,
+          19999
+        ]
+      },
+      {
+        "api_field": "monthly_rate",
+        "dataset_column": "MonthlyRate",
+        "type": "int",
+        "trained_range": [
+          2094,
+          26999
+        ]
+      },
+      {
+        "api_field": "num_companies_worked",
+        "dataset_column": "NumCompaniesWorked",
+        "type": "int",
+        "trained_range": [
+          0,
+          9
+        ]
+      },
+      {
+        "api_field": "over_time",
+        "dataset_column": "OverTime",
+        "type": "enum",
+        "allowed_values": [
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "api_field": "percent_salary_hike",
+        "dataset_column": "PercentSalaryHike",
+        "type": "int",
+        "trained_range": [
+          11,
+          25
+        ]
+      },
+      {
+        "api_field": "performance_rating",
+        "dataset_column": "PerformanceRating",
+        "type": "int",
+        "trained_range": [
+          3,
+          4
+        ]
+      },
+      {
+        "api_field": "relationship_satisfaction",
+        "dataset_column": "RelationshipSatisfaction",
+        "type": "int",
+        "trained_range": [
+          1,
+          4
+        ]
+      },
+      {
+        "api_field": "stock_option_level",
+        "dataset_column": "StockOptionLevel",
+        "type": "int",
+        "trained_range": [
+          0,
+          3
+        ]
+      },
+      {
+        "api_field": "total_working_years",
+        "dataset_column": "TotalWorkingYears",
+        "type": "int",
+        "trained_range": [
+          0,
+          40
+        ]
+      },
+      {
+        "api_field": "training_times_last_year",
+        "dataset_column": "TrainingTimesLastYear",
+        "type": "int",
+        "trained_range": [
+          0,
+          6
+        ]
+      },
+      {
+        "api_field": "work_life_balance",
+        "dataset_column": "WorkLifeBalance",
+        "type": "int",
+        "trained_range": [
+          1,
+          4
+        ]
+      },
+      {
+        "api_field": "years_at_company",
+        "dataset_column": "YearsAtCompany",
+        "type": "int",
+        "trained_range": [
+          0,
+          40
+        ]
+      },
+      {
+        "api_field": "years_in_current_role",
+        "dataset_column": "YearsInCurrentRole",
+        "type": "int",
+        "trained_range": [
+          0,
+          18
+        ]
+      },
+      {
+        "api_field": "years_since_last_promotion",
+        "dataset_column": "YearsSinceLastPromotion",
+        "type": "int",
+        "trained_range": [
+          0,
+          15
+        ]
+      },
+      {
+        "api_field": "years_with_curr_manager",
+        "dataset_column": "YearsWithCurrManager",
+        "type": "int",
+        "trained_range": [
+          0,
+          17
+        ]
+      }
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.8367,
+    "positive_label": "Yes",
+    "precision": 0.4906,
+    "recall": 0.5532,
+    "f1": 0.52,
+    "per_class": {
+      "Yes": {
+        "precision": 0.4906,
+        "recall": 0.5532,
+        "f1": 0.52
+      },
+      "No": {
+        "precision": 0.9129,
+        "recall": 0.8907,
+        "f1": 0.9016
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "No",
+        "Yes"
+      ],
+      "matrix": [
+        [
+          220,
+          27
+        ],
+        [
+          21,
+          26
+        ]
+      ]
+    },
+    "test_rows": 294
+  },
+  "comparison": [
+    {
+      "variant": "Before removing Gender & MaritalStatus (30 features)",
+      "accuracy": 0.8435,
+      "precision": 0.5094,
+      "recall": 0.5745,
+      "f1": 0.54
+    },
+    {
+      "variant": "After removing Gender & MaritalStatus (28 features)",
+      "accuracy": 0.8367,
+      "precision": 0.4906,
+      "recall": 0.5532,
+      "f1": 0.52
+    }
+  ],
+  "limitations": "Trained on 1,470 IBM HR synthetic rows with 16.1% positive class (Yes). Gender and MaritalStatus were excluded for fairness. Precision on Yes is ~0.51, meaning roughly half of positive alerts are false alarms. Statistical estimate only; never use for HR decisions.",
+  "golden_rows": [
+    {
+      "input": {
+        "age": 24,
+        "business_travel": "Non-Travel",
+        "daily_rate": 830,
+        "department": "Sales",
+        "distance_from_home": 13,
+        "education": 2,
+        "education_field": "Life Sciences",
+        "environment_satisfaction": 4,
+        "hourly_rate": 78,
+        "job_involvement": 3,
+        "job_level": 1,
+        "job_role": "Sales Representative",
+        "job_satisfaction": 2,
+        "monthly_income": 2033,
+        "monthly_rate": 7103,
+        "num_companies_worked": 1,
+        "over_time": "No",
+        "percent_salary_hike": 13,
+        "performance_rating": 3,
+        "relationship_satisfaction": 3,
+        "stock_option_level": 1,
+        "total_working_years": 1,
+        "training_times_last_year": 2,
+        "work_life_balance": 3,
+        "years_at_company": 1,
+        "years_in_current_role": 0,
+        "years_since_last_promotion": 0,
+        "years_with_curr_manager": 0
+      },
+      "expected_label": "No"
+    },
+    {
+      "input": {
+        "age": 44,
+        "business_travel": "Travel_Rarely",
+        "daily_rate": 1117,
+        "department": "Research & Development",
+        "distance_from_home": 2,
+        "education": 1,
+        "education_field": "Life Sciences",
+        "environment_satisfaction": 1,
+        "hourly_rate": 72,
+        "job_involvement": 4,
+        "job_level": 1,
+        "job_role": "Research Scientist",
+        "job_satisfaction": 4,
+        "monthly_income": 2011,
+        "monthly_rate": 19982,
+        "num_companies_worked": 1,
+        "over_time": "No",
+        "percent_salary_hike": 13,
+        "performance_rating": 3,
+        "relationship_satisfaction": 4,
+        "stock_option_level": 1,
+        "total_working_years": 10,
+        "training_times_last_year": 5,
+        "work_life_balance": 3,
+        "years_at_company": 10,
+        "years_in_current_role": 5,
+        "years_since_last_promotion": 7,
+        "years_with_curr_manager": 7
+      },
+      "expected_label": "No"
+    },
+    {
+      "input": {
+        "age": 31,
+        "business_travel": "Travel_Rarely",
+        "daily_rate": 688,
+        "department": "Sales",
+        "distance_from_home": 7,
+        "education": 3,
+        "education_field": "Life Sciences",
+        "environment_satisfaction": 3,
+        "hourly_rate": 44,
+        "job_involvement": 2,
+        "job_level": 3,
+        "job_role": "Manager",
+        "job_satisfaction": 4,
+        "monthly_income": 11557,
+        "monthly_rate": 25291,
+        "num_companies_worked": 9,
+        "over_time": "No",
+        "percent_salary_hike": 21,
+        "performance_rating": 4,
+        "relationship_satisfaction": 3,
+        "stock_option_level": 1,
+        "total_working_years": 10,
+        "training_times_last_year": 3,
+        "work_life_balance": 2,
+        "years_at_company": 5,
+        "years_in_current_role": 4,
+        "years_since_last_promotion": 0,
+        "years_with_curr_manager": 1
+      },
+      "expected_label": "No"
+    },
+    {
+      "input": {
+        "age": 44,
+        "business_travel": "Travel_Rarely",
+        "daily_rate": 1199,
+        "department": "Research & Development",
+        "distance_from_home": 4,
+        "education": 2,
+        "education_field": "Life Sciences",
+        "environment_satisfaction": 3,
+        "hourly_rate": 92,
+        "job_involvement": 4,
+        "job_level": 5,
+        "job_role": "Manager",
+        "job_satisfaction": 1,
+        "monthly_income": 19190,
+        "monthly_rate": 17477,
+        "num_companies_worked": 1,
+        "over_time": "No",
+        "percent_salary_hike": 14,
+        "performance_rating": 3,
+        "relationship_satisfaction": 4,
+        "stock_option_level": 2,
+        "total_working_years": 26,
+        "training_times_last_year": 4,
+        "work_life_balance": 2,
+        "years_at_company": 25,
+        "years_in_current_role": 9,
+        "years_since_last_promotion": 14,
+        "years_with_curr_manager": 13
+      },
+      "expected_label": "No"
+    },
+    {
+      "input": {
+        "age": 36,
+        "business_travel": "Travel_Rarely",
+        "daily_rate": 318,
+        "department": "Research & Development",
+        "distance_from_home": 9,
+        "education": 3,
+        "education_field": "Medical",
+        "environment_satisfaction": 4,
+        "hourly_rate": 79,
+        "job_involvement": 2,
+        "job_level": 1,
+        "job_role": "Research Scientist",
+        "job_satisfaction": 3,
+        "monthly_income": 3388,
+        "monthly_rate": 21777,
+        "num_companies_worked": 0,
+        "over_time": "Yes",
+        "percent_salary_hike": 17,
+        "performance_rating": 3,
+        "relationship_satisfaction": 1,
+        "stock_option_level": 1,
+        "total_working_years": 2,
+        "training_times_last_year": 0,
+        "work_life_balance": 2,
+        "years_at_company": 1,
+        "years_in_current_role": 0,
+        "years_since_last_promotion": 0,
+        "years_with_curr_manager": 0
+      },
+      "expected_label": "Yes"
+    },
+    {
+      "input": {
+        "age": 40,
+        "business_travel": "Travel_Rarely",
+        "daily_rate": 448,
+        "department": "Research & Development",
+        "distance_from_home": 16,
+        "education": 3,
+        "education_field": "Life Sciences",
+        "environment_satisfaction": 3,
+        "hourly_rate": 84,
+        "job_involvement": 3,
+        "job_level": 3,
+        "job_role": "Manufacturing Director",
+        "job_satisfaction": 4,
+        "monthly_income": 7945,
+        "monthly_rate": 19948,
+        "num_companies_worked": 6,
+        "over_time": "Yes",
+        "percent_salary_hike": 15,
+        "performance_rating": 3,
+        "relationship_satisfaction": 4,
+        "stock_option_level": 0,
+        "total_working_years": 18,
+        "training_times_last_year": 2,
+        "work_life_balance": 2,
+        "years_at_company": 4,
+        "years_in_current_role": 2,
+        "years_since_last_promotion": 3,
+        "years_with_curr_manager": 3
+      },
+      "expected_label": "No"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+TALENTIQ / STUDENT PLACEMENT PREDICTION - BACKEND RUN GUIDE
+===========================================================
+
+PROJECT
+-------
+Backend framework: FastAPI
+Entry point: app.main:app
+Local server: http://127.0.0.1:8000
+Swagger API docs: http://127.0.0.1:8000/docs
+Health check: http://127.0.0.1:8000/api/v1/health
+
+REQUIREMENTS
+------------
+- Windows 10/11
+- Python 3.11 (recommended)
+- Internet connection for installing packages and connecting to Supabase
+- Supabase project credentials configured in backend\.env
+
+IMPORTANT SECURITY NOTE
+-----------------------
+The project archive contains a backend\.env file. It may contain private Supabase
+credentials. Do not upload it to GitHub, share it publicly, or send it to anyone.
+Keep the service-role key private. If these credentials have already been exposed,
+rotate them in the Supabase dashboard.
+
+STEP 1 - EXTRACT THE PROJECT
+----------------------------
+Extract the ZIP file to a normal folder, for example:
+
+D:\Projects\Student Placement Prediction
+
+Open PowerShell and move into the backend folder. Example:
+
+cd "D:\Projects\Student Placement Prediction\backend"
+
+Use the actual folder where you extracted the project.
+
+STEP 2 - CHECK PYTHON
+---------------------
+Run:
+
+py --version
+
+Recommended: Python 3.11.x.
+
+If the command is not recognized, install Python 3.11 and enable
+"Add Python to PATH" during installation.
+
+STEP 3 - CREATE A VIRTUAL ENVIRONMENT
+-------------------------------------
+From inside the backend folder, run:
+
+py -3.11 -m venv .venv
+
+Activate it:
+
+.\.venv\Scripts\Activate.ps1
+
+If PowerShell blocks activation, run this command in the current PowerShell
+window, then activate again:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+
+You should now see (.venv) at the start of the terminal prompt.
+
+STEP 4 - INSTALL BACKEND DEPENDENCIES
+------------------------------------
+Make sure the terminal is still inside the backend folder and the virtual
+environment is active. Run:
+
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+Wait until installation completes.
+
+STEP 5 - CHECK ENVIRONMENT CONFIGURATION
+----------------------------------------
+The backend expects a file named .env inside the backend folder.
+
+This project archive already includes backend\.env. Check that it contains
+valid values for:
+
+SUPABASE_URL
+SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+SUPABASE_JWKS_URL (or SUPABASE_JWT_SECRET)
+
+Also check CORS_ORIGINS. For a Vite frontend running on port 5173, it should
+include:
+
+http://localhost:5173
+
+Do not replace working credentials with the example values. If .env is missing,
+copy the example file:
+
+Copy-Item .env.example .env
+
+Then fill in the real values from your Supabase project.
+
+STEP 6 - CHECK SUPABASE DATABASE
+--------------------------------
+The project includes a combined SQL migration file at:
+
+Student Placement Prediction\supabase\all_migrations_combined.sql
+
+If the database has not been initialized yet, open your Supabase project,
+go to SQL Editor, review the SQL file, and run the required migrations there.
+Do not blindly rerun migrations on a database that is already set up.
+
+STEP 7 - START THE BACKEND
+--------------------------
+From the backend folder, with (.venv) active, run:
+
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+Keep this terminal open while using the backend.
+
+STEP 8 - VERIFY IT IS RUNNING
+-----------------------------
+Open these addresses in your browser:
+
+API documentation:
+http://127.0.0.1:8000/docs
+
+Health endpoint:
+http://127.0.0.1:8000/api/v1/health
+
+The health response should report whether the ML models loaded and whether
+Supabase is reachable. A "degraded" status usually means one or more models
+or the database connection is unavailable; inspect the terminal output and
+your .env settings.
+
+STOP THE SERVER
+---------------
+Click the terminal running Uvicorn and press:
+
+CTRL + C
+
+RUN IT AGAIN LATER
+------------------
+Open PowerShell and run:
+
+cd "D:\Projects\Student Placement Prediction\backend"
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+You do not need to reinstall packages every time.
+
+COMMON PROBLEMS
+---------------
+1. 'py' or 'python' is not recognized:
+   Install Python 3.11 and enable Add Python to PATH.
+
+2. 'No module named app':
+   Make sure your terminal is in the backend folder, not the project root.
+
+3. 'uvicorn' is not recognized:
+   Activate .venv and run:
+   python -m pip install -r requirements.txt
+   Then start with:
+   python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+4. PowerShell says script execution is disabled:
+   Run:
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   Then activate .venv again.
+
+5. Health endpoint returns "degraded":
+   Check that the model files exist under backend\app\ml\artifacts and that
+   the Supabase URL and service-role key in backend\.env are valid. Also check
+   that the database migrations have been applied.
+
+6. Supabase tables or queries fail:
+   Confirm that the SQL migrations have been applied to the same Supabase
+   project whose URL is configured in backend\.env.
+
+7. Port 8000 is already in use:
+   Start on another port, for example:
+   python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+   Then use http://127.0.0.1:8001/docs.
+
+NOTE
+----
+This guide covers the backend only. The frontend, if included in the project,
+must be started separately.
