@@ -10,4 +10,10 @@ class CareerPathSearchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     role_slug: str = Field(min_length=1, max_length=100)
-    algorithm: Literal["ucs", "bfs"] = "ucs"
+    algorithm: Literal["ucs", "bfs", "astar", "greedy"] = "astar"
+
+
+class CareerPathCompareRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role_slug: str = Field(min_length=1, max_length=100)

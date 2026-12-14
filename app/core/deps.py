@@ -12,7 +12,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import AppError
 from app.core.security import decode_supabase_jwt
 from app.repositories.profile_repo import ProfileRepository
-from app.repositories.supabase_client import create_admin_client, create_user_client
+from app.repositories.supabase_client import create_admin_client, create_anon_client, create_user_client
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -43,6 +43,10 @@ def get_admin_supabase(settings: Settings = Depends(get_settings)) -> Client:
     return create_admin_client(settings)
 
 
+def get_anon_supabase(settings: Settings = Depends(get_settings)) -> Client:
+    return create_anon_client(settings)
+
+
 def get_current_user_id(
     token: str = Depends(get_bearer_token),
     settings: Settings = Depends(get_settings),
@@ -61,6 +65,8 @@ def get_current_profile(
     profile = repo.get_profile(user_id)
     if not profile:
         raise AppError(status.HTTP_401_UNAUTHORIZED, "UNAUTHENTICATED", "User profile not found.")
+    if profile.get("account_status") == "suspended":
+        raise AppError(status.HTTP_403_FORBIDDEN, "ACCOUNT_SUSPENDED", "Your account has been suspended.")
     return AuthContext(user_id=user_id, access_token=token, profile=profile)
 
 
