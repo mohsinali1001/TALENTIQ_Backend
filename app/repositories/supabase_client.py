@@ -8,6 +8,16 @@ from app.core.config import Settings
 from app.core.exceptions import AppError
 
 
+def create_anon_client(settings: Settings) -> Client:
+    if not settings.SUPABASE_URL or not settings.SUPABASE_ANON_KEY:
+        raise AppError(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "DB_UNAVAILABLE",
+            "Supabase connection is not configured.",
+        )
+    return create_client(settings.SUPABASE_URL, settings.SUPABASE_ANON_KEY)
+
+
 def create_user_client(settings: Settings, access_token: str) -> Client:
     if not settings.SUPABASE_URL or not settings.SUPABASE_ANON_KEY:
         raise AppError(

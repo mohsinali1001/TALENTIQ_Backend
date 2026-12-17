@@ -5,7 +5,9 @@ from typing import Any
 
 from fastapi import status
 
+from app.algorithms.search.astar import astar_search
 from app.algorithms.search.bfs import breadth_first_search
+from app.algorithms.search.greedy import greedy_best_first_search
 from app.algorithms.search.types import SkillGraph, SkillNodeInfo
 from app.algorithms.search.ucs import uniform_cost_search
 from app.core.exceptions import AppError
@@ -110,6 +112,10 @@ class CareerService:
 
         if algorithm == "bfs":
             search_res = breadth_first_search(graph, known_slugs, goal_node.slug)
+        elif algorithm == "astar":
+            search_res = astar_search(graph, known_slugs, goal_node.slug)
+        elif algorithm == "greedy":
+            search_res = greedy_best_first_search(graph, known_slugs, goal_node.slug)
         else:
             search_res = uniform_cost_search(graph, known_slugs, goal_node.slug)
 

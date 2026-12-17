@@ -18,7 +18,7 @@ os.environ["SUPABASE_SERVICE_ROLE_KEY"] = "test-service-role-key"
 os.environ["SUPABASE_JWT_SECRET"] = TEST_JWT_SECRET
 os.environ["ENVIRONMENT"] = "dev"
 
-from app.core.deps import get_admin_supabase, get_user_supabase  # noqa: E402
+from app.core.deps import get_admin_supabase, get_anon_supabase, get_user_supabase  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
@@ -153,9 +153,65 @@ class FakeQuery:
         return FakeResponse([])
 
 
+class FakeAuthAdmin:
+    def __init__(self, users: dict[str, dict[str, Any]]) -> None:
+        self._users = users
+
+    def update_user_by_id(self, user_id: str, attrs: dict[str, Any]) -> dict[str, Any]:
+        for u in self._users.values():
+            if u["id"] == user_id:
+                u.update(attrs)
+                return u
+        raise ValueError("User not found")
+
+
+class FakeAuth:
+    def __init__(self, db: dict[str, list[dict[str, Any]]]) -> None:
+        self._db = db
+        self._users: dict[str, dict[str, Any]] = {}
+        self.admin = FakeAuthAdmin(self._users)
+
+    def sign_up(self, payload: dict[str, Any]) -> dict[str, Any]:
+        email = payload["email"]
+        if email in self._users:
+            raise ValueError("User already registered")
+        uid = str(uuid.uuid4())
+        meta = payload.get("options", {}).get("data", {})
+        self._users[email] = {"id": uid, "email": email, "password": payload["password"], "user_metadata": meta}
+        token = make_token(uid)
+        return {
+            "user": {"id": uid, "email": email, "user_metadata": meta},
+            "session": {"access_token": token, "refresh_token": f"ref-{uid}", "expires_in": 3600},
+        }
+
+    def sign_in_with_password(self, payload: dict[str, Any]) -> dict[str, Any]:
+        email = payload["email"]
+        u = self._users.get(email)
+        if not u or u["password"] != payload["password"]:
+            raise ValueError("Invalid login credentials")
+        token = make_token(u["id"])
+        return {
+            "user": {"id": u["id"], "email": email, "user_metadata": u.get("user_metadata", {})},
+            "session": {"access_token": token, "refresh_token": f"ref-{u['id']}", "expires_in": 3600},
+        }
+
+    def refresh_session(self, refresh_token: str) -> dict[str, Any]:
+        if not refresh_token.startswith("ref-"):
+            raise ValueError("Invalid refresh token")
+        uid = refresh_token.removeprefix("ref-")
+        return {"session": {"access_token": make_token(uid), "refresh_token": refresh_token, "expires_in": 3600}}
+
+    def sign_out(self) -> None:
+        return None
+
+    def reset_password_for_email(self, _email: str, _options: dict[str, Any] | None = None) -> None:
+        return None
+
+
 class FakeSupabaseClient:
     def __init__(self, db: dict[str, list[dict[str, Any]]]) -> None:
         self.db = db
+        self.auth = FakeAuth(db)
 
     def table(self, name: str) -> FakeQuery:
         return FakeQuery(self.db, name)
@@ -244,7 +300,29 @@ def fake_db() -> dict[str, list[dict[str, Any]]]:
         "career_roles": [],
         "role_required_skills": [],
         "audit_log": [],
+        "jobs": [],
+        "job_applications": [],
+        "saved_jobs": [],
+        "interview_sessions": [],
+        "interview_answers": [],
+        "interview_schedules": [],
+        "notifications": [],
+        "student_verifications": [],
+        "conversations": [],
+        "messages": [],
+        "companies": [],
+        "skill_assessments": [],
+        "coach_messages": [],
     }
+
+
+@pytest.fixture(autouse=True)
+def reset_rate_limiter():
+    from app.core.rate_limit import rate_limiter
+
+    rate_limiter.reset()
+    yield
+    rate_limiter.reset()
 
 
 @pytest.fixture()
@@ -253,6 +331,7 @@ def client(fake_db: dict[str, list[dict[str, Any]]]) -> TestClient:
     fake_client = FakeSupabaseClient(fake_db)
     app.dependency_overrides[get_user_supabase] = lambda: fake_client
     app.dependency_overrides[get_admin_supabase] = lambda: fake_client
+    app.dependency_overrides[get_anon_supabase] = lambda: fake_client
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()

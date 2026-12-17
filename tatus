@@ -1,0 +1,71 @@
+warning: in the working copy of 'app/api/v1/career_path.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/api/v1/router.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/core/deps.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/repositories/supabase_client.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/schemas/career.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/services/career_service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/conftest.py', LF will be replaced by CRLF the next time Git touches it
+ app/__pycache__/__init__.cpython-311.pyc           | Bin [31m172[m -> [32m175[m bytes
+ app/__pycache__/main.cpython-311.pyc               | Bin [31m3424[m -> [32m3891[m bytes
+ .../__pycache__/__init__.cpython-311.pyc           | Bin [31m183[m -> [32m186[m bytes
+ .../search/__pycache__/__init__.cpython-311.pyc    | Bin [31m190[m -> [32m193[m bytes
+ .../search/__pycache__/bfs.cpython-311.pyc         | Bin [31m3844[m -> [32m3847[m bytes
+ .../search/__pycache__/types.cpython-311.pyc       | Bin [31m2470[m -> [32m2473[m bytes
+ .../search/__pycache__/ucs.cpython-311.pyc         | Bin [31m4790[m -> [32m4793[m bytes
+ app/api/__pycache__/__init__.cpython-311.pyc       | Bin [31m176[m -> [32m179[m bytes
+ app/api/v1/__pycache__/__init__.cpython-311.pyc    | Bin [31m179[m -> [32m182[m bytes
+ app/api/v1/__pycache__/admin.cpython-311.pyc       | Bin [31m13366[m -> [32m13369[m bytes
+ app/api/v1/__pycache__/attrition.cpython-311.pyc   | Bin [31m3053[m -> [32m3056[m bytes
+ app/api/v1/__pycache__/career_path.cpython-311.pyc | Bin [31m2684[m -> [32m3639[m bytes
+ app/api/v1/__pycache__/health.cpython-311.pyc      | Bin [31m1934[m -> [32m1937[m bytes
+ app/api/v1/__pycache__/me.cpython-311.pyc          | Bin [31m4598[m -> [32m4601[m bytes
+ app/api/v1/__pycache__/models.cpython-311.pyc      | Bin [31m1343[m -> [32m1346[m bytes
+ app/api/v1/__pycache__/placement.cpython-311.pyc   | Bin [31m2318[m -> [32m2321[m bytes
+ app/api/v1/__pycache__/predictions.cpython-311.pyc | Bin [31m4483[m -> [32m4486[m bytes
+ app/api/v1/__pycache__/router.cpython-311.pyc      | Bin [31m1409[m -> [32m2659[m bytes
+ app/api/v1/__pycache__/skills.cpython-311.pyc      | Bin [31m1410[m -> [32m1413[m bytes
+ app/api/v1/career_path.py                          |  24 [32m+++++[m[31m-[m
+ app/api/v1/router.py                               |  24 [32m++++++[m
+ app/core/__pycache__/__init__.cpython-311.pyc      | Bin [31m177[m -> [32m180[m bytes
+ app/core/__pycache__/config.cpython-311.pyc        | Bin [31m2854[m -> [32m2857[m bytes
+ app/core/__pycache__/deps.cpython-311.pyc          | Bin [31m4733[m -> [32m5227[m bytes
+ app/core/__pycache__/exceptions.cpython-311.pyc    | Bin [31m5444[m -> [32m5447[m bytes
+ app/core/__pycache__/logging.cpython-311.pyc       | Bin [31m1188[m -> [32m1191[m bytes
+ app/core/__pycache__/security.cpython-311.pyc      | Bin [31m3023[m -> [32m3026[m bytes
+ app/core/deps.py                                   |   8 [32m+[m[31m-[m
+ app/main.py                                        |   6 [32m++[m
+ app/ml/__pycache__/__init__.cpython-311.pyc        | Bin [31m175[m -> [32m178[m bytes
+ app/ml/__pycache__/model_registry.cpython-311.pyc  | Bin [31m5048[m -> [32m5051[m bytes
+ .../__pycache__/__init__.cpython-311.pyc           | Bin [31m185[m -> [32m188[m bytes
+ .../__pycache__/model_repo.cpython-311.pyc         | Bin [31m2276[m -> [32m2279[m bytes
+ .../__pycache__/prediction_repo.cpython-311.pyc    | Bin [31m5401[m -> [32m5404[m bytes
+ .../__pycache__/profile_repo.cpython-311.pyc       | Bin [31m6076[m -> [32m6079[m bytes
+ .../__pycache__/skill_repo.cpython-311.pyc         | Bin [31m9236[m -> [32m9239[m bytes
+ .../__pycache__/supabase_client.cpython-311.pyc    | Bin [31m1825[m -> [32m2204[m bytes
+ app/repositories/supabase_client.py                |  10 [32m+++[m
+ app/schemas/__pycache__/__init__.cpython-311.pyc   | Bin [31m180[m -> [32m183[m bytes
+ app/schemas/__pycache__/admin.cpython-311.pyc      | Bin [31m4506[m -> [32m4509[m bytes
+ app/schemas/__pycache__/career.cpython-311.pyc     | Bin [31m1009[m -> [32m1436[m bytes
+ app/schemas/__pycache__/common.cpython-311.pyc     | Bin [31m1228[m -> [32m1231[m bytes
+ app/schemas/__pycache__/prediction.cpython-311.pyc | Bin [31m6333[m -> [32m6336[m bytes
+ app/schemas/__pycache__/profile.cpython-311.pyc    | Bin [31m3176[m -> [32m3179[m bytes
+ app/schemas/career.py                              |   8 [32m+[m[31m-[m
+ app/services/__pycache__/__init__.cpython-311.pyc  | Bin [31m181[m -> [32m184[m bytes
+ .../__pycache__/admin_service.cpython-311.pyc      | Bin [31m3460[m -> [32m3463[m bytes
+ .../__pycache__/career_service.cpython-311.pyc     | Bin [31m9005[m -> [32m9386[m bytes
+ .../__pycache__/ml_service.cpython-311.pyc         | Bin [31m11297[m -> [32m11300[m bytes
+ .../__pycache__/prediction_service.cpython-311.pyc | Bin [31m4195[m -> [32m4198[m bytes
+ .../__pycache__/profile_service.cpython-311.pyc    | Bin [31m3393[m -> [32m3396[m bytes
+ app/services/career_service.py                     |   6 [32m++[m
+ requirements.txt                                   |   3 [32m+[m
+ tests/__pycache__/__init__.cpython-311.pyc         | Bin [31m174[m -> [32m177[m bytes
+ .../conftest.cpython-311-pytest-8.3.4.pyc          | Bin [31m14072[m -> [32m19283[m bytes
+ ...est_auth_and_roles.cpython-311-pytest-8.3.4.pyc | Bin [31m12768[m -> [32m12753[m bytes
+ .../test_ml_service.cpython-311-pytest-8.3.4.pyc   | Bin [31m11993[m -> [32m11978[m bytes
+ ...tence_and_envelope.cpython-311-pytest-8.3.4.pyc | Bin [31m12775[m -> [32m12760[m bytes
+ ..._search_algorithms.cpython-311-pytest-8.3.4.pyc | Bin [31m11359[m -> [32m11344[m bytes
+ .../test_validation.cpython-311-pytest-8.3.4.pyc   | Bin [31m7735[m -> [32m7720[m bytes
+ tests/conftest.py                                  |  81 [32m++++++++++++++++++++[m[31m-[m
+ 61 files changed, 166 insertions(+), 4 deletions(-)
