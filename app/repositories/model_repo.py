@@ -5,6 +5,8 @@ from typing import Any
 
 from supabase import Client
 
+from app.repositories.supabase_client import maybe_data
+
 
 class ModelRepository:
     def __init__(self, client: Client) -> None:
@@ -31,4 +33,4 @@ class ModelRepository:
             .maybe_single()
             .execute()
         )
-        return res.data
+        return maybe_data(res)

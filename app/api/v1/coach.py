@@ -8,6 +8,7 @@ from supabase import Client
 from app.core.deps import AuthContext, get_admin_supabase, get_current_profile
 from app.core.exceptions import AppError
 from app.repositories.profile_repo import ProfileRepository
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 
 router = APIRouter(prefix="/coach", tags=["AI Career Coach"])
@@ -37,7 +38,7 @@ def coach_chat(
     role = ctx.profile.get("role", "student")
 
     if body.job_id and role in ("recruiter", "placement_officer", "hr_demo", "admin"):
-        job = sb_admin.table("jobs").select("*").eq("id", body.job_id).maybe_single().execute().data
+        job = maybe_data(sb_admin.table("jobs").select("*").eq("id", body.job_id).maybe_single().execute())
         if not job:
             raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
         apps = sb_admin.table("job_applications").select("*").eq("job_id", body.job_id).execute().data or []

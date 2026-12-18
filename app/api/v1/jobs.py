@@ -11,6 +11,7 @@ from supabase import Client
 
 from app.core.deps import AuthContext, get_admin_supabase, require_roles
 from app.core.exceptions import AppError
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 from app.schemas.jobs import (
     ApplicationStatusUpdateRequest,
@@ -157,10 +158,10 @@ def get_job(
     job_id: str,
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    res = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute()
-    if not res.data:
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
+    if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
-    return ok(res.data)
+    return ok(job)
 
 
 @router.patch("/{job_id}")
@@ -170,7 +171,7 @@ def update_job(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    existing = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    existing = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not existing:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if ctx.profile.get("role") != "admin" and existing.get("recruiter_id") != ctx.user_id:
@@ -213,20 +214,20 @@ def apply_to_job(
     ctx: AuthContext = Depends(require_roles("student", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    job = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if job.get("status") != "active":
         raise AppError(status.HTTP_400_BAD_REQUEST, "JOB_CLOSED", "This job is no longer accepting applications.")
 
-    existing = (
+    existing = maybe_data(
         sb_admin.table("job_applications")
         .select("id")
         .eq("job_id", job_id)
         .eq("student_id", ctx.user_id)
         .maybe_single()
         .execute()
-    ).data
+    )
     if existing:
         raise AppError(status.HTTP_409_CONFLICT, "ALREADY_APPLIED", "You have already applied to this job.")
 
@@ -267,7 +268,7 @@ def list_job_applications(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    job = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if ctx.profile.get("role") != "admin" and job.get("recruiter_id") != ctx.user_id:
@@ -291,11 +292,11 @@ def update_application_status(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    app_row = sb_admin.table("job_applications").select("*").eq("id", application_id).maybe_single().execute().data
+    app_row = maybe_data(sb_admin.table("job_applications").select("*").eq("id", application_id).maybe_single().execute())
     if not app_row:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Application not found.")
 
-    job = sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute())
     if ctx.profile.get("role") != "admin" and (not job or job.get("recruiter_id") != ctx.user_id):
         raise AppError(status.HTTP_403_FORBIDDEN, "FORBIDDEN", "You cannot update applications for this job.")
 
@@ -336,10 +337,10 @@ def bulk_update_application_status(
 ) -> dict:
     updated_ids: list[str] = []
     for app_id in body.application_ids:
-        app_row = sb_admin.table("job_applications").select("*").eq("id", app_id).maybe_single().execute().data
+        app_row = maybe_data(sb_admin.table("job_applications").select("*").eq("id", app_id).maybe_single().execute())
         if not app_row:
             continue
-        job = sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute().data
+        job = maybe_data(sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute())
         if ctx.profile.get("role") != "admin" and (not job or job.get("recruiter_id") != ctx.user_id):
             continue
         updates: dict = {"status": body.status}
@@ -363,7 +364,7 @@ def rank_all_candidates(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    job = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if ctx.profile.get("role") != "admin" and job.get("recruiter_id") != ctx.user_id:
@@ -392,7 +393,7 @@ def compare_candidates(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    job = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if ctx.profile.get("role") != "admin" and job.get("recruiter_id") != ctx.user_id:
@@ -423,7 +424,7 @@ def export_job_applications_csv(
     ctx: AuthContext = Depends(require_roles("recruiter", "placement_officer", "hr_demo", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> StreamingResponse:
-    job = sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", job_id).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
     if ctx.profile.get("role") != "admin" and job.get("recruiter_id") != ctx.user_id:

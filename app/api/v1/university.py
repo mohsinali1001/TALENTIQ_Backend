@@ -9,6 +9,7 @@ from supabase import Client
 
 from app.core.deps import AuthContext, get_admin_supabase, require_roles
 from app.core.exceptions import AppError
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 
 router = APIRouter(prefix="/university", tags=["University & Verification"])
@@ -37,13 +38,13 @@ def submit_verification(
     ctx: AuthContext = Depends(require_roles("student", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    existing = (
+    existing = maybe_data(
         sb_admin.table("student_verifications")
         .select("*")
         .eq("student_id", ctx.user_id)
         .maybe_single()
         .execute()
-    ).data
+    )
     if existing and existing.get("status") == "approved":
         raise AppError(status.HTTP_409_CONFLICT, "ALREADY_VERIFIED", "Your academic profile is already verified.")
 
@@ -73,7 +74,7 @@ def get_my_verification(
         .maybe_single()
         .execute()
     )
-    return ok(res.data)
+    return ok(maybe_data(res))
 
 
 @router.get("/verifications")
@@ -100,13 +101,13 @@ def review_verification(
     ctx: AuthContext = Depends(require_roles("placement_officer", "admin")),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    existing = (
+    existing = maybe_data(
         sb_admin.table("student_verifications")
         .select("*")
         .eq("student_id", student_id)
         .maybe_single()
         .execute()
-    ).data
+    )
     if not existing:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Verification request not found.")
 

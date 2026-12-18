@@ -8,6 +8,7 @@ from fastapi import status
 from supabase import Client
 
 from app.core.exceptions import AppError
+from app.repositories.supabase_client import maybe_data
 
 QUESTION_BANK: dict[str, list[dict[str, Any]]] = {
     "python": [
@@ -197,7 +198,7 @@ class InterviewService:
             "rating": None,
         }
         res = sb_admin.table("interview_sessions").insert(payload).execute()
-        session = res.data[0] if res.data else payload
+        session = maybe_data(res)[0] if res.data else payload
         return session
 
     def submit_answer(
@@ -216,7 +217,7 @@ class InterviewService:
             .maybe_single()
             .execute()
         )
-        session = res.data
+        session = maybe_data(res)
         if not session:
             raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Interview session not found.")
 

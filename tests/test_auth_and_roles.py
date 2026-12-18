@@ -43,3 +43,71 @@ def test_record_ownership_and_officer_consented_access(client):
 
     # Officer CAN read Student 1's consented placement prediction
     assert client.get(f"/api/v1/predictions/{pred_id}", headers=officer_h).status_code == 200
+
+
+def test_es256_jwks_token_succeeds_even_when_jwt_secret_is_set(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    import jwt
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from app.core.config import Settings
+    from app.core.exceptions import AppError
+    from app.core import security
+
+    private_key = ec.generate_private_key(ec.SECP256R1())
+    public_key = private_key.public_key()
+    es256_token = jwt.encode(
+        {
+            "sub": "student-es256",
+            "aud": "authenticated",
+            "exp": datetime.now(timezone.utc) + timedelta(hours=1),
+        },
+        private_key,
+        algorithm="ES256",
+        headers={"kid": "test-es256-kid"},
+    )
+
+    class StubJWKClient:
+        def get_signing_key_from_jwt(self, _token):
+            return SimpleNamespace(key=public_key)
+
+    monkeypatch.setattr(security, "_get_jwks_client", lambda _url: StubJWKClient())
+
+    settings = Settings(
+        SUPABASE_URL="https://example.supabase.co",
+        SUPABASE_JWKS_URL="https://example.supabase.co/auth/v1/.well-known/jwks.json",
+        SUPABASE_JWT_SECRET="legacy-hs256-secret-should-not-block-es256",
+    )
+
+    claims = security.decode_supabase_jwt(es256_token, settings)
+    assert claims["sub"] == "student-es256"
+
+    # Unsupported algorithm must fail with 401
+    none_token = jwt.encode({"sub": "student-es256", "aud": "authenticated"}, key=None, algorithm="none")
+    try:
+        security.decode_supabase_jwt(none_token, settings)
+        assert False, "Expected AppError for unsupported alg"
+    except AppError as exc:
+        assert exc.status_code == 401
+
+
+def test_empty_maybe_single_endpoints_and_cors(client):
+    student_h = {
+        "Authorization": f"Bearer {make_token('student-1')}",
+        "Origin": "http://localhost:5173",
+    }
+
+    sp_res = client.get("/api/v1/me/student-profile", headers=student_h)
+    assert sp_res.status_code == 200
+    assert sp_res.json() == {"success": True, "data": None, "meta": None}
+    assert sp_res.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+    ver_res = client.get("/api/v1/university/verify-request/me", headers=student_h)
+    assert ver_res.status_code == 200
+    assert ver_res.json() == {"success": True, "data": None, "meta": None}
+    assert ver_res.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+    # Unauthenticated request from Vite origin still includes CORS headers
+    unauth_res = client.get("/api/v1/me", headers={"Origin": "http://localhost:5173"})
+    assert unauth_res.status_code == 401
+    assert unauth_res.headers.get("access-control-allow-origin") == "http://localhost:5173"

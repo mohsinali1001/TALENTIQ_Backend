@@ -6,6 +6,7 @@ from supabase import Client
 
 from app.core.deps import AuthContext, get_admin_supabase, require_roles
 from app.core.exceptions import AppError
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 from app.schemas.interview import StartInterviewRequest, SubmitAnswerRequest
 from app.services.interview_service import interview_service
@@ -75,7 +76,8 @@ def get_interview_detail(
         .maybe_single()
         .execute()
     )
-    if not res.data:
+    session = maybe_data(res)
+    if not session:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Interview session not found.")
     answers = (
         sb_admin.table("interview_answers")
@@ -84,4 +86,4 @@ def get_interview_detail(
         .order("question_id")
         .execute()
     ).data or []
-    return ok({"session": res.data, "answers": answers})
+    return ok({"session": session, "answers": answers})

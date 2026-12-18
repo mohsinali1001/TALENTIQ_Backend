@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from supabase import Client
 
 from app.core.deps import AuthContext, get_admin_supabase, get_current_profile, require_roles
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 
 router = APIRouter(prefix="/companies", tags=["Companies & Talent Directory"])
@@ -34,7 +35,7 @@ def get_my_company(
         .maybe_single()
         .execute()
     )
-    return ok(res.data)
+    return ok(maybe_data(res))
 
 
 @router.put("/me")

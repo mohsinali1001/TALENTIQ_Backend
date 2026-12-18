@@ -5,6 +5,8 @@ from typing import Any
 
 from supabase import Client
 
+from app.repositories.supabase_client import maybe_data
+
 
 class SkillRepository:
     def __init__(self, client: Client) -> None:
@@ -75,7 +77,7 @@ class SkillRepository:
             role = res.data[0] if res.data else None
         else:
             res = self.client.table("career_roles").select("*").eq("id", role_id).maybe_single().execute()
-            role = res.data
+            role = maybe_data(res)
 
         if role and required_skill_ids is not None:
             self.client.table("role_required_skills").delete().eq("role_id", role_id).execute()

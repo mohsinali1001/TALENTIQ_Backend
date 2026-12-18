@@ -5,6 +5,8 @@ from typing import Any
 
 from supabase import Client
 
+from app.repositories.supabase_client import maybe_data
+
 
 class ProfileRepository:
     def __init__(self, client: Client) -> None:
@@ -12,7 +14,7 @@ class ProfileRepository:
 
     def get_profile(self, user_id: str) -> dict[str, Any] | None:
         res = self.client.table("profiles").select("*").eq("id", user_id).maybe_single().execute()
-        return res.data
+        return maybe_data(res)
 
     def update_profile(self, user_id: str, payload: dict[str, Any]) -> dict[str, Any] | None:
         res = self.client.table("profiles").update(payload).eq("id", user_id).execute()
@@ -26,7 +28,7 @@ class ProfileRepository:
             .maybe_single()
             .execute()
         )
-        return res.data
+        return maybe_data(res)
 
     def upsert_student_profile(self, user_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         row = {"user_id": user_id, **payload}

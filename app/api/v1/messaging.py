@@ -7,6 +7,7 @@ from supabase import Client
 
 from app.core.deps import AuthContext, get_admin_supabase, get_current_profile
 from app.core.exceptions import AppError
+from app.repositories.supabase_client import maybe_data
 from app.schemas.common import ok
 
 router = APIRouter(prefix="/messaging", tags=["Messaging"])
@@ -36,17 +37,17 @@ def get_or_create_conversation(
     ctx: AuthContext = Depends(get_current_profile),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    app_row = (
+    app_row = maybe_data(
         sb_admin.table("job_applications")
         .select("*")
         .eq("id", body.application_id)
         .maybe_single()
         .execute()
-    ).data
+    )
     if not app_row:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Application not found.")
 
-    job = sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute().data
+    job = maybe_data(sb_admin.table("jobs").select("*").eq("id", app_row["job_id"]).maybe_single().execute())
     if not job:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Job not found.")
 
@@ -55,13 +56,13 @@ def get_or_create_conversation(
     if ctx.user_id not in (student_id, recruiter_id) and ctx.profile.get("role") != "admin":
         raise AppError(status.HTTP_403_FORBIDDEN, "FORBIDDEN", "You are not part of this application.")
 
-    existing = (
+    existing = maybe_data(
         sb_admin.table("conversations")
         .select("*")
         .eq("application_id", body.application_id)
         .maybe_single()
         .execute()
-    ).data
+    )
     if existing:
         return ok(existing)
 
@@ -96,7 +97,7 @@ def list_messages(
     ctx: AuthContext = Depends(get_current_profile),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    conv = sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute().data
+    conv = maybe_data(sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute())
     if not conv:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Conversation not found.")
     _ensure_participant(conv, ctx.user_id)
@@ -118,7 +119,7 @@ def send_message(
     ctx: AuthContext = Depends(get_current_profile),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    conv = sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute().data
+    conv = maybe_data(sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute())
     if not conv:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Conversation not found.")
     _ensure_participant(conv, ctx.user_id)
@@ -141,7 +142,7 @@ def mark_conversation_read(
     ctx: AuthContext = Depends(get_current_profile),
     sb_admin: Client = Depends(get_admin_supabase),
 ) -> dict:
-    conv = sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute().data
+    conv = maybe_data(sb_admin.table("conversations").select("*").eq("id", conv_id).maybe_single().execute())
     if not conv:
         raise AppError(status.HTTP_404_NOT_FOUND, "NOT_FOUND", "Conversation not found.")
     _ensure_participant(conv, ctx.user_id)

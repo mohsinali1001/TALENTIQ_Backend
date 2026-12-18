@@ -107,7 +107,7 @@ class FakeQuery:
                 s, e = self._range
                 matched = matched[s : e + 1]
             if self._maybe_single:
-                return FakeResponse(matched[0] if matched else None)
+                return FakeResponse(matched[0]) if matched else None
             return FakeResponse(matched, count=total if self._count_mode else None)
 
         if self._op == "insert":
